@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGame - Voitures d'Occasion & Jeux Vidéo</title>
+    <meta name="description" content="Plateforme de mise en relation pour voitures d'occasion et jeux vidéo. Commission de 2% sur chaque transaction.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        secondary: "#1e40af",
+                        accent: "#ef4444",
+                        dark: "#1f2937",
+                        light: "#f9fafb",
+                        success: "#10b981"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-primary">Auto<span class="text-accent">Game</span></h1>
+                    <span class="ml-2 bg-primary text-white text-xs px-2 py-1 rounded">Commission 2%</span>
+                </div>
+                
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="text-dark hover:text-primary font-medium transition">Accueil</a>
+                    <a href="#voitures" class="text-dark hover:text-primary font-medium transition">Voitures</a>
+                    <a href="#jeux" class="text-dark hover:text-primary font-medium transition">Jeux Vidéo</a>
+                    <a href="#vendre" class="text-dark hover:text-primary font-medium transition">Vendre</a>
+                    <a href="#a-propos" class="text-dark hover:text-primary font-medium transition">À Propos</a>
+                    <a href="#contact" class="text-dark hover:text-primary font-medium transition">Contact</a>
+                </nav>
+                
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-dark hover:text-primary">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="text-dark hover:text-primary">
+                        <i class="fas fa-user text-lg"></i>
+                    </button>
+                    <button class="text-dark hover:text-primary relative">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden text-dark">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#accueil" class="text-dark hover:text-primary font-medium py-2">Accueil</a>
+                    <a href="#voitures" class="text-dark hover:text-primary font-medium py-2">Voitures</a>
+                    <a href="#jeux" class="text-dark hover:text-primary font-medium py-2">Jeux Vidéo</a>
+                    <a href="#vendre" class="text-dark hover:text-primary font-medium py-2">Vendre</a>
+                    <a href="#a-propos" class="text-dark hover:text-primary font-medium py-2">À Propos</a>
+                    <a href="#contact" class="text-dark hover:text-primary font-medium py-2">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="accueil" class="bg-gradient-to-r from-primary to-secondary text-white py-16 md:py-24">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Plateforme de mise en relation</h2>
+                    <p class="text-xl mb-4">Connectons acheteurs et vendeurs de voitures et jeux vidéo</p>
+                    <div class="bg-white bg-opacity-20 p-4 rounded-lg mb-6">
+                        <p class="font-semibold">Commission de service: seulement 2% sur chaque transaction</p>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#voitures" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Acheter</a>
+                        <a href="#vendre" class="bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-600 transition">Vendre</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works section -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-dark mb-12">Comment ça marche</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-primary rounded-full w-16 h-16 flex items-center justify-center text-white text-2xl mx-auto mb-4">1</div>
+                        <h3 class="text-xl font-semibold mb-2">Contactez le vendeur</h3>
+                        <p class="text-gray-600">Trouvez l'article qui vous intéresse et contactez le vendeur via notre plateforme sécurisée.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-primary rounded-full w-16 h-16 flex items-center justify-center text-white text-2xl mx-auto mb-4">2</div>
+                        <h3 class="text-xl font-semibold mb-2">Négociez directement</h3>
+                        <p class="text-gray-600">Échangez avec le vendeur pour convenir du prix et des modalités de livraison.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-primary rounded-full w-16 h-16 flex items-center justify-center text-white text-2xl mx-auto mb-4">3</div>
+                        <h3 class="text-xl font-semibold mb-2">Transaction sécurisée</h3>
+                        <p class="text-gray-600">Finalisez l'achat via notre système avec une commission de seulement 2%.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Cars Section -->
+        <section id="voitures" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-dark mb-4">Voitures d'Occasion</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Des véhicules vérifiés par nos soins, proposés par des vendeurs particuliers.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="cars-container">
+                    <!-- Les voitures seront chargées dynamiquement -->
+                </div>
+                
+                <div class="text-center mt-10">
+                    <a href="#" class="inline-block bg-white text-dark px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition shadow">
+                        Voir toutes les voitures <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Games Section -->
+        <section id="jeux" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-dark mb-4">Jeux Vidéo</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Des jeux neufs et d'occasion proposés par des vendeurs de confiance.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="games-container">
+                    <!-- Les jeux seront chargés dynamiquement -->
+                </div>
+                
+                <div class="text-center mt-10">
+                    <a href="#" class="inline-block bg-gray-100 text-dark px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+                        Voir tous les jeux <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Section -->
+        <section id="vendre" class="py-16 bg-primary bg-opacity-5">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 bg-primary text-white p-8 flex flex-col justify-center">
+                            <h2 class="text-3xl font-bold mb-4">Vendez en toute simplicité</h2>
+                            <p class="mb-6">Proposez vos voitures ou jeux vidéo sur notre plateforme et atteignez des milliers d'acheteurs potentiels.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    <span>Commission de seulement 2%</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    <span>Paiement sécurisé</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    <span>Support client dédié</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2 p-8">
+                            <h3 class="text-2xl font-bold text-dark mb-6">Déposer une annonce</h3>
+                            <form id="sell-form">
+                                <div class="mb-4">
+                                    <label class="block text-gray-700 mb-2">Type d'annonce</label>
+                                    <div class="flex space-x-4">
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" name="type" value="car" class="form-radio text-primary" checked>
+                                            <span class="ml-2">Voiture</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="radio" name="type" value="game" class="form-radio text-primary">
+                                            <span class="ml-2">Jeu vidéo</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="title" class="block text-gray-700 mb-2">Titre de l'annonce</label>
+                                    <input type="text" id="title" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="price" class="block text-gray-700 mb-2">Prix (€)</label>
+                                    <input type="number" id="price" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                    <p class="text-sm text-gray-500 mt-1">Commission de 2%: <span id="commission-display">0,00 €</span></p>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="description" class="block text-gray-700 mb-2">Description</label>
+                                    <textarea id="description" rows="3" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="contact" class="block text-gray-700 mb-2">Contact</label>
+                                    <input type="text" id="contact" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Email ou téléphone" required>
+                                </div>
+                                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-secondary transition">
+                                    Publier l'annonce
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="a-propos" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <img src="https://picsum.photos/600/400?random=30" alt="À propos de AutoGame" class="rounded-lg shadow-md" loading="lazy">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold text-dark mb-6">Notre modèle économique</h2>
+                        <p class="text-gray-700 mb-4">
+                            AutoGame fonctionne comme plateforme de mise en relation entre acheteurs et vendeurs.
+                            Nous ne possédons pas de stock, mais facilitons les transactions en prélevant une commission
+                            de seulement 2% sur chaque vente réussie.
+                        </p>
+                        <p class="text-gray-700 mb-4">
+                            Notre système sécurisé garantit une expérience fiable pour tous les utilisateurs.
+                            Les vendeurs bénéficient d'une visibilité accrue, tandis que les acheteurs profitent
+                            d'un large choix et de transactions sécurisées.
+                        </p>
+                        <div class="bg-gray-100 p-4 rounded-lg mt-6">
+                            <p class="font-semibold text-primary">💡 Pourquoi seulement 2% de commission?</p>
+                            <p class="text-sm mt-2">Nous croyons en un modèle économique équitable qui profite à tous. Notre faible commission encourage les transactions et favorise une communauté active.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-dark mb-4">Contactez-nous</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Une question sur notre plateforme ou une transaction ? Notre équipe est à votre disposition.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <form class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 mb-2">Nom complet</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 mb-2">Adresse email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div class="mb-4">
+                                <label for="subject" class="block text-gray-700 mb-2">Sujet</label>
+                                <select id="subject" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="">Sélectionnez un sujet</option>
+                                    <option value="car">Question véhicule</option>
+                                    <option value="game">Question jeu vidéo</option>
+                                    <option value="transaction">Problème de transaction</option>
+                                    <option value="other">Autre question</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="block text-gray-700 mb-2">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-secondary transition">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                            <h3 class="text-xl font-semibold text-dark mb-4">Informations de contact</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                                    <span>123 Avenue du Commerce, 75000 Paris</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-primary mr-3"></i>
+                                    <span>+33 1 23 45 67 89</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-primary mr-3"></i>
+                                    <span>contact@autogame.fr</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-primary mr-3"></i>
+                                    <span>Lun-Ven: 9h-18h | Sam: 10h-16h</span>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <h4 class="font-semibold text-dark mb-2">Suivez-nous</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="text-gray-600 hover:text-primary"><i class="fab fa-facebook-f text-lg"></i></a>
+                                    <a href="#" class="text-gray-600 hover:text-primary"><i class="fab fa-twitter text-lg"></i></a>
+                                    <a href="#" class="text-gray-600 hover:text-primary"><i class="fab fa-instagram text-lg"></i></a>
+                                    <a href="#" class="text-gray-600 hover:text-primary"><i class="fab fa-linkedin-in text-lg"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">AutoGame</h3>
+                    <p class="text-gray-400">La plateforme de mise en relation pour vos passions automobiles et gaming.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#accueil" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#voitures" class="text-gray-400 hover:text-white transition">Voitures</a></li>
+                        <li><a href="#jeux" class="text-gray-400 hover:text-white transition">Jeux Vidéo</a></li>
+                        <li><a href="#vendre" class="text-gray-400 hover:text-white transition">Vendre</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Informations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#a-propos" class="text-gray-400 hover:text-white transition">À Propos</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Conditions d'utilisation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Inscrivez-vous pour recevoir nos dernières annonces.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-lg focus:outline-none text-dark w-full">
+                        <button type="submit" class="bg-primary px-4 py-2 rounded-r-lg hover:bg-secondary transition">OK</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 AutoGame. Tous droits réservés. | Commission de service: 2%</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Données des produits (simulées, en situation réelle viendraient d'une base de données)
+        const carsData = [
+            {
+                id: 1,
+                title: "BMW Série 3",
+                price: 24900,
+                originalPrice: 27500,
+                year: 2019,
+                mileage: 45000,
+                fuel: "Diesel",
+                transmission: "Automatique",
+                image: "https://picsum.photos/400/250?random=10",
+                seller: "Jean D. (Paris)",
+                isPromo: true
+            },
+            {
+                id: 2,
+                title: "Renault Clio",
+                price: 12500,
+                year: 2020,
+                mileage: 32000,
+                fuel: "Essence",
+                transmission: "Manuelle",
+                image: "https://picsum.photos/400/250?random=11",
+                seller: "Marie L. (Lyon)",
+                isPromo: false
+            },
+            {
+                id: 3,
+                title: "Audi A4",
+                price: 31800,
+                year: 2021,
+                mileage: 22500,
+                fuel: "Hybride",
+                transmission: "Automatique",
+                image: "https://picsum.photos/400/250?random=12",
+                seller: "Pierre M. (Marseille)",
+                isPromo: false
+            }
+        ];
+
+        const gamesData = [
+            {
+                id: 101,
+                title: "FIFA 23",
+                price: 49.99,
+                platform: "PS5, Xbox Series X",
+                image: "https://picsum.photos/300/300?random=20",
+                seller: "GameShop (Toulouse)",
+                condition: "Neuf"
+            },
+            {
+                id: 102,
+                title: "Call of Duty: Modern Warfare II",
+                price: 59.99,
+                platform: "PC, PS5, Xbox",
+                image: "https://picsum.photos/300/300?random=21",
+                seller: "Marc T. (Bordeaux)",
+                condition: "Occasion"
+            },
+            {
+                id: 103,
+                title: "The Legend of Zelda: Tears of the Kingdom",
+                price: 54.99,
+                platform: "Nintendo Switch",
+                image: "https://picsum.photos/300/300?random=22",
+                seller: "NintendoStore (Lille)",
+                condition: "Neuf"
+            },
+            {
+                id: 104,
+                title: "Elden Ring",
+                price: 44.99,
+                platform: "PS4, PS5, Xbox, PC",
+                image: "https://picsum.photos/300/300?random=23",
+                seller: "Julie K. (Strasbourg)",
+                condition: "Occasion"
+            }
+        ];
+
+        // Fonction pour afficher les voitures
+        function displayCars() {
+            const container = document.getElementById('cars-container');
+            container.innerHTML = '';
+            
+            carsData.forEach(car => {
+                const commission = car.price * 0.02;
+                const finalPrice = car.price + commission;
+                
+                const carElement = document.createElement('div');
+                carElement.className = 'bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition';
+                carElement.innerHTML = `
+                    <div class="relative">
+                        <img src="${car.image}" alt="${car.title}" class="w-full h-48 object-cover" loading="lazy">
+                        ${car.isPromo ? '<span class="absolute top-4 right-4 bg-accent text-white text-sm px-3 py-1 rounded">Promo</span>' : ''}
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-dark mb-2">${car.title}</h3>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-2xl font-bold text-primary">${car.price.toLocaleString('fr-FR')} €</span>
+                            ${car.originalPrice ? `<span class="text-gray-500 line-through">${car.originalPrice.toLocaleString('fr-FR')} €</span>` : ''}
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">+ commission 2%: ${commission.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €</p>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>${car.year}</span>
+                            <i class="fas fa-tachometer-alt ml-4 mr-2"></i>
+                            <span>${car.mileage.toLocaleString('fr-FR')} km</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-gas-pump mr-2"></i>
+                            <span>${car.fuel}</span>
+                            <i class="fas fa-cog ml-4 mr-2"></i>
+                            <span>${car.transmission}</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Vendeur: ${car.seller}</span>
+                        </div>
+                        <button class="w-full bg-primary text-white py-2 rounded hover:bg-secondary transition contact-seller" data-id="${car.id}" data-type="car">
+                            Contacter le vendeur
+                        </button>
+                    </div>
+                `;
+                container.appendChild(carElement);
+            });
+        }
+
+        // Fonction pour afficher les jeux
+        function displayGames() {
+            const container = document.getElementById('games-container');
+            container.innerHTML = '';
+            
+            gamesData.forEach(game => {
+                const commission = game.price * 0.02;
+                const finalPrice = game.price + commission;
+                
+                const gameElement = document.createElement('div');
+                gameElement.className = 'bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition';
+                gameElement.innerHTML = `
+                    <img src="${game.image}" alt="${game.title}" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-dark mb-2">${game.title}</h3>
+                        <div class="flex items-center text-gray-600 mb-2">
+                            <i class="fas fa-gamepad mr-2"></i>
+                            <span>${game.platform}</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-2">
+                            <i class="fas fa-tag mr-2"></i>
+                            <span>${game.condition}</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-2">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Vendeur: ${game.seller}</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <div>
+                                <span class="text-xl font-bold text-primary">${game.price.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €</span>
+                                <p class="text-sm text-gray-600">+ 2%: ${commission.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €</p>
+                            </div>
+                            <button class="bg-accent text-white px-3 py-1 rounded text-sm hover:bg-red-600 transition contact-seller" data-id="${game.id}" data-type="game">
+                                Contacter
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(gameElement);
+            });
+        }
+
+        // Calcul de la commission pour le formulaire de vente
+        document.getElementById('price').addEventListener('input', function() {
+            const price = parseFloat(this.value) || 0;
+            const commission = price * 0.02;
+            document.getElementById('commission-display').textContent = commission.toLocaleString('fr-FR', {minimumFractionDigits: 2}) + ' €';
+        });
+
+        // Gestion de la soumission du formulaire de vente
+        document.getElementById('sell-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                type: document.querySelector('input[name="type"]:checked').value,
+                title: document.getElementById('title').value,
+                price: parseFloat(document.getElementById('price').value),
+                description: document.getElementById('description').value,
+                contact: document.getElementById('contact').value,
+                commission: parseFloat(document.getElementById('price').value) * 0.02
+            };
+            
+            // Ici, en situation réelle, on enverrait ces données à un serveur
+            alert(`Votre annonce "${formData.title}" a été enregistrée!\n\nPrix: ${formData.price.toLocaleString('fr-FR')} €\nCommission: ${formData.commission.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €\n\nUn conseiller vous contactera bientôt au: ${formData.contact}`);
+            this.reset();
+            document.getElementById('commission-display').textContent = '0,00 €';
+        });
+
+        // Gestion des clics sur "Contacter le vendeur"
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('contact-seller')) {
+                const productId = e.target.getAttribute('data-id');
+                const productType = e.target.getAttribute('data-type');
+                
+                let product;
+                if (productType === 'car') {
+                    product = carsData.find(car => car.id == productId);
+                } else {
+                    product = gamesData.find(game => game.id == productId);
+                }
+                
+                if (product) {
+                    const commission = product.price * 0.02;
+                    alert(`Vous allez contacter le vendeur pour: ${product.title}\n\nPrix: ${product.price.toLocaleString('fr-FR')} €\nCommission de service: ${commission.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €\n\nNotre équipe va maintenant vous mettre en relation avec le vendeur.`);
+                }
+            }
+        });
+
+        // Menu mobile
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Navigation avec animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCars();
+            displayGames();
+        });
+    </script>
+</body>
+</html>
